@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nabd Lite</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">CLOUD DATA PLATFORM</p>
+        <h1>Nabd Lite</h1>
+        <p class="subtitle">
+          Upload a CSV, measure its data quality, and detect numeric anomalies.
+        </p>
+      </div>
+      <div class="status">
+        <span class="dot"></span>
+        API Online
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div>
+        <h2>Government Data Intelligence Demo</h2>
+        <p>
+          A cloud-ready FastAPI project with data ingestion, validation,
+          quality scoring, anomaly detection, Docker, and AWS S3 support.
+        </p>
+      </div>
+    </section>
+
+    <section class="upload-card">
+      <h3>Upload Dataset</h3>
+      <form id="uploadForm">
+        <input id="csvFile" type="file" accept=".csv" required />
+        <button type="submit">Analyze Dataset</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="metrics">
+        <div class="metric">
+          <span>Rows</span>
+          <strong id="rows">0</strong>
+        </div>
+        <div class="metric">
+          <span>Columns</span>
+          <strong id="columns">0</strong>
+        </div>
+        <div class="metric">
+          <span>Quality Score</span>
+          <strong id="quality">0%</strong>
+        </div>
+        <div class="metric">
+          <span>Anomalies</span>
+          <strong id="anomalyCount">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Data Quality</h3>
+        <div class="quality-row">
+          <span>Completeness</span>
+          <strong id="completeness">0%</strong>
+        </div>
+        <div class="quality-row">
+          <span>Uniqueness</span>
+          <strong id="uniqueness">0%</strong>
+        </div>
+        <div class="quality-row">
+          <span>Missing cells</span>
+          <strong id="missing">0</strong>
+        </div>
+        <div class="quality-row">
+          <span>Duplicate rows</span>
+          <strong id="duplicates">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Detected Anomalies</h3>
+        <div id="anomalies"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
